@@ -25,7 +25,7 @@ with each other: on the same Wi-Fi, or across the internet through a relay.
 
 - [[Releasing]]: keys, building, signing, publishing
 - [[Development]]: building and testing each part, where the specifications live
-- History: [[Cutover 2026-10-03]] · [[Architecture v1]] · [[Plan B P2P]] · [[iOS research]] · [[3D plant]]
+- History: [[Cutover 2026-10-03]] · [[KKS Explorer v1 notes]] · [[Architecture v1]] · [[Plan B P2P]] · [[iOS research]] · [[3D plant]]
 
 No plant data is in the repository or this wiki. A plant's drawings, tags, procedures and photos belong to that plant;
 its manager publishes them to the plant's own devices.

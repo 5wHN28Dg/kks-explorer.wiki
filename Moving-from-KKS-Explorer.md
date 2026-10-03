@@ -21,7 +21,8 @@ Be on the plant Wi-Fi, or have internet, during step 3. If the move stops (no co
 - Walkdown keeps itself up to date: a banner says when a new version is out. Tap **Install**.
 - If you removed Walkdown or reset it after the move, the move can't run a second time. Join again: ask an admin for a
   QR code ([[Using Walkdown on a phone]]).
-- The manager sees under **Manage → Devices** which old-app phones haven't moved yet.
+- The manager sees under **Manage → Devices** (or `kks-server v1-status`, [[Server]]) which old-app phones haven't
+  moved yet.
 
 How it works (for the curious): the old app proves to the new server, with its own key, that the phone is yours, and
 hands its unsent changes to Walkdown. Decision record

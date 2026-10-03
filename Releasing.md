@@ -26,8 +26,11 @@ repository or CI. **Back up the whole folder offline**, e.g. a USB stick kept in
        cd android && ./gradlew :app:assembleRehearsal :app2:assembleRehearsal
        python3 android/app2/e2e/test_app2.py   android/app2/build/outputs/apk/rehearsal/app2-rehearsal.apk
        python3 android/app2/e2e/test_update.py android/app2/build/outputs/apk/rehearsal/app2-rehearsal.apk
-3. **Android:** `./gradlew :app2:assembleRelease` gives `walkdown.apk`. While old phones remain, also
-   `:app:assembleRelease` gives `kks-explorer.apk`, the bridge.
+       # test_update needs a newer APK: ./gradlew :app2:assembleDebug -PkksVersion=9.9.9, copied to /tmp/walkdown-9.9.9.apk
+3. **Android:** `./gradlew :app2:assembleRelease` gives `walkdown.apk`. While any phone is still on KKS Explorer
+   (`kks-server v1-status`, [[Server]]), every release must also carry the bridge as `kks-explorer.apk`: 0.8.0
+   phones install nothing else. Its source is gone; `tools/release.py` attaches the archived 0.9.0 bridge
+   (`~/kks-server/archive/kks-explorer-bridge-0.9.0.apk`) by itself.
 4. **Windows:**
 
        KKS_MSIX_PASS=$(cat ~/.config/kks-explorer/signing/windows-msix.password) \

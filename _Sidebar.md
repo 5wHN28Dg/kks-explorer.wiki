@@ -19,6 +19,7 @@
 **History**
 
 - [[Cutover 2026-10-03]]
+- [[KKS Explorer v1 notes]]
 - [[Architecture v1]]
 - [[Plan B P2P]]
 - [[iOS research]]

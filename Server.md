@@ -29,6 +29,7 @@ The storage key is only available to systemd, so run commands through it:
              -p LoadCredentialEncrypted=kks-storage-key:$HOME/kks-server/storage-key.cred \
              -p WorkingDirectory=$HOME/kks-server/state $HOME/kks-server/app/current/kks-server "$@"; }
     ks users                                  # accounts and roles
+    ks v1-status                              # which phones have moved from KKS Explorer, who hasn't yet
     ks reset-password --user NAME             # a one-time password link
     ks publish-data ~/kks-server/state/plant-data
     ks backup --out plant.kksbundle           # the plant log and photos (unencrypted: keep it safe)
