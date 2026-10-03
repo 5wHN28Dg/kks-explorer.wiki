@@ -1,0 +1,57 @@
+# Releasing
+
+Devices check the newest GitHub release of `5wHN28Dg/kks-explorer` once a day and **only ask**: nothing installs
+without a tap.
+
+## The keys
+
+All in `~/.config/kks-explorer/signing/` on the maintainer's machine (folder 700, files 600). They are never in the
+repository or CI. **Back up the whole folder offline**, e.g. a USB stick kept in a drawer.
+
+| File | What it signs | If it is lost |
+|---|---|---|
+| `kks-release.jks` + `keystore.properties` | Android APKs: the old app and Walkdown (RSA 4096, certificate SHA-256 `1A:3A:2B:53:…:DE:B0`) | Android refuses updates: every phone reinstalls by hand |
+| `release-ed25519.key` | `release.json.sig`: the old app and the old desktop package check it | the old app can't verify new releases |
+| `release-p256.pem` | `release.json.p256`: Walkdown checks it (decision 0044) | Walkdown can't update itself; one manual install of a version pinning a new key |
+| `windows-msix.pfx` + `windows-msix.password` (`.cer`/`.crt` public) | Walkdown's MSIX (`CN=Walkdown`, to 2056, decision 0043) | Windows won't take updates as the same app |
+| `walkdown-root.kksroot` + `walkdown-root.passphrase` | — the plant's root key backup ([[Server]]) | the root key exists only on the server |
+
+`KKS_SIGNING=/path/to/keystore.properties` points the Android build at another folder (e.g. the USB stick).
+
+## Making a release
+
+1. **Version and commit:** bump `VERSION` (Android's versionCode follows: a·10000 + b·100 + c), commit, push.
+2. **Rehearse on shrunk builds** (R8, as shipped, but debug-signed with the test receivers), on the emulator:
+
+       cd android && ./gradlew :app:assembleRehearsal :app2:assembleRehearsal
+       python3 android/app2/e2e/test_app2.py   android/app2/build/outputs/apk/rehearsal/app2-rehearsal.apk
+       python3 android/app2/e2e/test_update.py android/app2/build/outputs/apk/rehearsal/app2-rehearsal.apk
+3. **Android:** `./gradlew :app2:assembleRelease` gives `walkdown.apk`. While old phones remain, also
+   `:app:assembleRelease` gives `kks-explorer.apk`, the bridge.
+4. **Windows:**
+
+       KKS_MSIX_PASS=$(cat ~/.config/kks-explorer/signing/windows-msix.password) \
+         packaging/windows/make-msix.sh VM_IP ~/.config/kks-explorer/signing/windows-msix.pfx Walkdown.msix
+
+   This needs a Windows VM for MakeAppx (apps/windows/README); copy `windows-msix.cer` next to it.
+5. **Linux:** build the Flatpak bundle `walkdown.flatpak` (apps/gnome/README).
+6. **Sign and publish:** put everything in one folder with notes and run
+
+       python3 tools/release.py VERSION DIR --notes notes.md --publish --yes
+
+   It writes `release.json`, signs it with both keys, checks both signatures, and creates the GitHub release. The
+   first lines of the notes are what phones show under Updates: say there what to tap.
+7. **Check it as the devices will:** `releases/latest` is the new tag, both signatures verify, every file matches its
+   hash.
+
+## What devices do
+
+- **Walkdown on Android:** a banner, then Install. The APK is checked against the signed manifest, and Android asks to
+  confirm.
+- **The old app (0.8.x):** Account → Updates → Download and install.
+- **Laptops:** a manual install of the new MSIX or Flatpak bundle, for now.
+
+## Releases so far
+
+- **0.9.0** (2026-10-03): the cutover release. The bridge, Walkdown for Android, Windows and Linux.
+- **0.8.0** (2026-09-29): KKS Explorer.

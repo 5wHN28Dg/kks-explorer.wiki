@@ -1,0 +1,55 @@
+# The plant server
+
+The server is Walkdown's always-on device. It serves the web pages for browsers and keeps the plant log for everyone.
+Since the cutover (2026-10-03) it is the v2 server, installed per user under `~/kks-server`, separate from the
+development checkout.
+
+    ~/kks-server/
+      app/<version>-<commit>/   kks-server, kks-import, glyph library, web pages (read-only)
+      app/current, app/previous links: the active version and the one before (rollback)
+      config.json               settings (ports, paths)
+      state/server.db           the plant log and accounts, rows sealed with the storage key
+      state/plant-data/         the manager's working copy of drawings and lists (published from here)
+      storage-key.cred          the storage key, sealed to this user and this machine's TPM (systemd-creds)
+      v1/, archive/             the KKS Explorer server's files, kept read-only after the cutover
+
+## Running
+
+    systemctl --user status kks-server      # running? (it starts at boot: linger is on)
+    systemctl --user restart kks-server
+    journalctl --user -u kks-server -f      # its log
+
+Web pages: `http://<this machine>:8420`. Devices sync on port 8421.
+
+## Commands
+
+The storage key is only available to systemd, so run commands through it:
+
+    ks() { systemd-run --user --pipe --wait -q -E KKS_CONFIG=$HOME/kks-server/config.json \
+             -p LoadCredentialEncrypted=kks-storage-key:$HOME/kks-server/storage-key.cred \
+             -p WorkingDirectory=$HOME/kks-server/state $HOME/kks-server/app/current/kks-server "$@"; }
+    ks users                                  # accounts and roles
+    ks reset-password --user NAME             # a one-time password link
+    ks publish-data ~/kks-server/state/plant-data
+    ks backup --out plant.kksbundle           # the plant log and photos (unencrypted: keep it safe)
+    KKS_ROOT_PASSPHRASE=… ks export-root-key --out root.kksroot
+
+## Updating
+
+From a checkout of the new version:
+
+    deploy/install-server-user.sh             # builds and switches app/current; never touches config or state
+    systemctl --user restart kks-server
+
+Rollback: `ln -sfn $(readlink ~/kks-server/app/previous) ~/kks-server/app/current`, then restart.
+
+## Backups
+
+- **The plant log** lives on every device too, so a lost server loses no plant data. Still, make
+  `ks backup --out …` now and then, and copy it offline.
+- **The root key:** `walkdown-root.kksroot` + its passphrase in the signing folder ([[Releasing]]).
+- **Accounts** (server passwords) exist only on the server. After a lost server, people get new password links.
+
+**If the machine dies:** the old server's sealed database can't be opened elsewhere, by design (decision 0020). The plant
+log is safe on the devices, and the root key in its backup. But a server that joins an existing plant (instead of
+starting one) is **not built yet**: on that day the steps need work, not just a command.
