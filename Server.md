@@ -40,7 +40,8 @@ The storage key is only available to systemd, so run commands through it:
 the database from a second process, and the running server didn't see the change until it was restarted.
 
 There is no password reset command yet (`reset-password` / `reset-manager` appear in the CLI's help but were never
-written): reset a person's password from the admin page (Users).
+written): give a person a new password from the admin page, Users → Password link. A lost manager account has no
+fallback yet.
 
 ## Updating
 
