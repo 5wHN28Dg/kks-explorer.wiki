@@ -56,5 +56,9 @@ repository or CI. **Back up the whole folder offline**, e.g. a USB stick kept in
 
 ## Releases so far
 
+- **0.9.2** (2026-10-04): Walkdown's Android icon and name, its Windows name (0.9.0 and 0.9.1 showed "KKS Explorer").
+  The same day, plant data v4 fixed the rotated drawings (an importer bug since the cutover) and the server moved to
+  0.9.2.
+- **0.9.1** (2026-10-03): a stalled direct connection falls back to the relay.
 - **0.9.0** (2026-10-03): the cutover release. The bridge, Walkdown for Android, Windows and Linux.
 - **0.8.0** (2026-09-29): KKS Explorer.
