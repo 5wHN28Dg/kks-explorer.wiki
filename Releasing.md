@@ -41,8 +41,8 @@ repository or CI. **Back up the whole folder offline**, e.g. a USB stick kept in
    itself).
 5. **Linux:** build the Flatpak bundle `walkdown.flatpak` (apps/gnome/README). The ARM64 bundle comes from the
    `ARM64` workflow on GitHub (an ARM64 runner) for the release's commit:
-   `gh run download RUN_ID -n walkdown-aarch64.flatpak` (or `-p 'walkdown-aarch64*'`), saved as
-   `walkdown-aarch64.flatpak`.
+   `gh run download RUN_ID -n walkdown-aarch64-aarch64.flatpak` (the builder action adds the architecture to the
+   artifact's name; the file inside is `walkdown-aarch64.flatpak`).
 6. **Sign and publish:** put everything in one folder with notes and run
 
        python3 tools/release.py VERSION DIR --notes notes.md --publish --yes
