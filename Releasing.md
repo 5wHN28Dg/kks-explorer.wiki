@@ -36,8 +36,13 @@ repository or CI. **Back up the whole folder offline**, e.g. a USB stick kept in
        KKS_MSIX_PASS=$(cat ~/.config/kks-explorer/signing/windows-msix.password) \
          packaging/windows/make-msix.sh VM_IP ~/.config/kks-explorer/signing/windows-msix.pfx Walkdown.msix
 
-   This needs a Windows VM for MakeAppx (apps/windows/README); copy `windows-msix.cer` next to it.
-5. **Linux:** build the Flatpak bundle `walkdown.flatpak` (apps/gnome/README).
+   This needs a Windows VM for MakeAppx (apps/windows/README); copy `windows-msix.cer` next to it. The ARM64 package
+   the same way, with `KKS_WIN_ARCH=aarch64` and `Walkdown-arm64.msix` (decision 0047; llvm-mingw is fetched by
+   itself).
+5. **Linux:** build the Flatpak bundle `walkdown.flatpak` (apps/gnome/README). The ARM64 bundle comes from the
+   `ARM64` workflow on GitHub (an ARM64 runner) for the release's commit:
+   `gh run download RUN_ID -n walkdown-aarch64.flatpak` (or `-p 'walkdown-aarch64*'`), saved as
+   `walkdown-aarch64.flatpak`.
 6. **Sign and publish:** put everything in one folder with notes and run
 
        python3 tools/release.py VERSION DIR --notes notes.md --publish --yes

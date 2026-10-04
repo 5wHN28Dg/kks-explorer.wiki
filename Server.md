@@ -39,9 +39,22 @@ The storage key is only available to systemd, so run commands through it:
 (`~/kks-server/state/kks-server.sock`, only your user can open it) and run inside it. Before 2026-10-04 they wrote to
 the database from a second process, and the running server didn't see the change until it was restarted.
 
-There is no password reset command yet (`reset-password` / `reset-manager` appear in the CLI's help but were never
-written): give a person a new password from the admin page, Users → Password link. A lost manager account has no
-fallback yet.
+More commands that change the plant (they also go through the running server):
+
+    ks reset-password --user NAME             # a one-time link to set a new password (as Users → Password link)
+    ks reset-manager --user NAME              # the manager account was lost: NAME becomes manager (the old one, admin)
+    ks submit-file FILE.json                  # submissions as the manager (tools/procedure_import.py writes them)
+
+**A procedure from another document** (an engineering procedure, a work instruction): write a spec next to the plant
+data (`~/kks-server/state/imports/<id>/spec.json`, with the document's photos; it stays private), then
+
+    python3 tools/procedure_import.py SPEC.json ~/kks-server/state/plant-data OUT_DIR
+    ks publish-data ~/kks-server/state/plant-data
+    ks submit-file OUT_DIR/submissions.json
+
+The procedure shows its source instead of a manual page; its steps link to the tags for every unit that is on a
+drawing, the document's photos go to those tags, and a custom field carries each step's condition. Running it again
+adds nothing. The spec format is in the tool's help.
 
 ## Updating
 
