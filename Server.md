@@ -30,10 +30,17 @@ The storage key is only available to systemd, so run commands through it:
              -p WorkingDirectory=$HOME/kks-server/state $HOME/kks-server/app/current/kks-server "$@"; }
     ks users                                  # accounts and roles
     ks v1-status                              # which phones have moved from KKS Explorer, who hasn't yet
-    ks reset-password --user NAME             # a one-time password link
-    ks publish-data ~/kks-server/state/plant-data
+    ks publish-data ~/kks-server/state/plant-data   # runs inside the running server: devices get it at once
+    ks set-plant-name "NAME"                  # the name shown next to Walkdown ("" for none; also admin page → Devices)
     ks backup --out plant.kksbundle           # the plant log and photos (unencrypted: keep it safe)
     KKS_ROOT_PASSPHRASE=… ks export-root-key --out root.kksroot
+
+`publish-data` and `set-plant-name` change the plant: while the server runs they go through its control socket
+(`~/kks-server/state/kks-server.sock`, only your user can open it) and run inside it. Before 2026-10-04 they wrote to
+the database from a second process, and the running server didn't see the change until it was restarted.
+
+There is no password reset command yet (`reset-password` / `reset-manager` appear in the CLI's help but were never
+written): reset a person's password from the admin page (Users).
 
 ## Updating
 
