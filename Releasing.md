@@ -6,12 +6,12 @@ without a tap.
 ## The keys
 
 All in `~/.config/kks-explorer/signing/` on the maintainer's machine (folder 700, files 600). They are never in the
-repository or CI. **Back up the whole folder offline**, e.g. a USB stick kept in a drawer.
+repository or CI. **Back up the whole folder offline**, e.g. a USB stick kept in a drawer (with the passwords on another medium).
+The old v1 key `release-ed25519.key` is no longer used (v1 retired 2026-10-05).
 
 | File | What it signs | If it is lost |
 |---|---|---|
 | `kks-release.jks` + `keystore.properties` | Android APKs: the old app and Walkdown (RSA 4096, certificate SHA-256 `1A:3A:2B:53:…:DE:B0`) | Android refuses updates: every phone reinstalls by hand |
-| `release-ed25519.key` | `release.json.sig`: the old app and the old desktop package check it | the old app can't verify new releases |
 | `release-p256.pem` | `release.json.p256`: Walkdown checks it (decision 0044) | Walkdown can't update itself; one manual install of a version pinning a new key |
 | `windows-msix.pfx` + `windows-msix.password` (`.cer`/`.crt` public) | Walkdown's MSIX (`CN=Walkdown`, to 2056, decision 0043) | Windows won't take updates as the same app |
 | `walkdown-root.kksroot` + `walkdown-root.passphrase` | — the plant's root key backup ([[Server]]) | the root key exists only on the server |
@@ -23,14 +23,13 @@ repository or CI. **Back up the whole folder offline**, e.g. a USB stick kept in
 1. **Version and commit:** bump `VERSION` (Android's versionCode follows: a·10000 + b·100 + c), commit, push.
 2. **Rehearse on shrunk builds** (R8, as shipped, but debug-signed with the test receivers), on the emulator:
 
-       cd android && ./gradlew :app:assembleRehearsal :app2:assembleRehearsal
+       cd android && ./gradlew :app2:assembleRehearsal
        python3 android/app2/e2e/test_app2.py   android/app2/build/outputs/apk/rehearsal/app2-rehearsal.apk
        python3 android/app2/e2e/test_update.py android/app2/build/outputs/apk/rehearsal/app2-rehearsal.apk
        # test_update needs a newer APK: ./gradlew :app2:assembleDebug -PkksVersion=9.9.9, copied to /tmp/walkdown-9.9.9.apk
-3. **Android:** `./gradlew :app2:assembleRelease` gives `walkdown.apk` (arm64-v8a only, 18 MB: no 32-bit phones; decision 0046). While any phone is still on KKS Explorer
-   (`kks-server v1-status`, [[Server]]), every release must also carry the bridge as `kks-explorer.apk`: 0.8.0
-   phones install nothing else. Its source is gone; `tools/release.py` attaches the archived 0.9.0 bridge
-   (`~/kks-server/archive/kks-explorer-bridge-0.9.0.apk`) by itself.
+3. **Android:** `./gradlew :app2:assembleRelease` gives `walkdown.apk` (arm64-v8a only, 18 MB: no 32-bit phones; decision 0046).
+   Since v1 was retired (2026-10-05, decision 0048) releases carry no bridge `kks-explorer.apk` and no Ed25519
+   `release.json.sig`: only `release.json` + `release.json.p256`.
 4. **Windows:**
 
        KKS_MSIX_PASS=$(cat ~/.config/kks-explorer/signing/windows-msix.password) \

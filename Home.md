@@ -11,7 +11,7 @@ with each other: on the same Wi-Fi, or across the internet through a relay.
 
 ## For everyone
 
-- [[Moving from KKS Explorer]]: the one update teammates install (October 2026)
+- [[Moving from KKS Explorer]]: how teammates moved in October 2026 (retired 2026-10-05)
 - [[Using Walkdown on a phone]]
 - [[Laptops]]: Windows and Linux
 

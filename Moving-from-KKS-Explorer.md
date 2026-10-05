@@ -1,5 +1,9 @@
 # Moving from KKS Explorer to Walkdown
 
+> **Retired on 2026-10-05** (decision 0048): the move path was removed from the server and Walkdown. A phone still on
+> KKS Explorer now installs Walkdown (`walkdown.apk` from the latest release) and joins with a QR code from an admin
+> ([[Using Walkdown on a phone]]); changes it never sent stay behind. The page below is kept as a record.
+
 KKS Explorer has become **Walkdown**, a new native app. Moving takes one update and a few taps. Nothing to type, and
 nothing is lost: photos and changes your phone hasn't sent yet come along.
 
