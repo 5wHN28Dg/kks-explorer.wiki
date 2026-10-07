@@ -60,6 +60,9 @@ The old v1 key `release-ed25519.key` is no longer used (v1 retired 2026-10-05).
 
 ## Releases so far
 
+- **0.9.3** (2026-10-07): Android no longer crashes on the largest drawings; the Linux app no longer crashes on a
+  trackpad pinch and draws sharp at every zoom; sync limits against devices outside the plant. The server's security
+  fixes (web pages on 127.0.0.1 only, request limits, stored content served safely) were deployed the same day.
 - **0.9.2** (2026-10-04): Walkdown's Android icon and name, its Windows name (0.9.0 and 0.9.1 showed "KKS Explorer").
   The same day, plant data v4 fixed the rotated drawings (an importer bug since the cutover) and the server moved to
   0.9.2.
