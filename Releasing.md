@@ -24,9 +24,13 @@ The old v1 key `release-ed25519.key` is no longer used (v1 retired 2026-10-05).
 2. **Rehearse on shrunk builds** (R8, as shipped, but debug-signed with the test receivers), on the emulator:
 
        cd android && ./gradlew :app2:assembleRehearsal
-       python3 android/app2/e2e/test_app2.py   android/app2/build/outputs/apk/rehearsal/app2-rehearsal.apk
-       python3 android/app2/e2e/test_update.py android/app2/build/outputs/apk/rehearsal/app2-rehearsal.apk
+       python3 android/app2/e2e/test_app2.py   android/app2/build/outputs/apk/rehearsal/app2-rehearsal.apk SERVER IMPORTER
+       python3 android/app2/e2e/test_direct.py android/app2/build/outputs/apk/rehearsal/app2-rehearsal.apk SERVER
+       python3 android/app2/e2e/test_update.py android/app2/build/outputs/apk/rehearsal/app2-rehearsal.apk /tmp/walkdown-9.9.9.apk SERVER
        # test_update needs a newer APK: ./gradlew :app2:assembleDebug -PkksVersion=9.9.9, copied to /tmp/walkdown-9.9.9.apk
+       # (that build overwrites the debug output path). test_update prints "app under test: … not debuggable": check it.
+       # Before 2026-10-09 test_update ignored its arguments and tested the debug output path (#128).
+       # On the rehearsal the run-as steps (test_dark, test_photo_queue, test_flow's wipe check) are skipped subtests.
 3. **Android:** `./gradlew :app2:assembleRelease` gives `walkdown.apk` (arm64-v8a only, 18 MB: no 32-bit phones; decision 0046).
    Since v1 was retired (2026-10-05, decision 0048) releases carry no bridge `kks-explorer.apk` and no Ed25519
    `release.json.sig`: only `release.json` + `release.json.p256`.
