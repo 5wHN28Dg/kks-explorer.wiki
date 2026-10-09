@@ -36,8 +36,9 @@ The storage key is only available to systemd, so run commands through it:
     ks users                                  # accounts and roles
     ks publish-data ~/kks-server/state/plant-data   # runs inside the running server: devices get it at once
     ks set-plant-name "NAME"                  # the name shown next to Walkdown ("" for none; also admin page → Devices)
-    ks backup --out plant.kksbundle           # the plant log and photos (unencrypted: keep it safe)
-    KKS_ROOT_PASSPHRASE=… ks export-root-key --out root.kksroot
+    ks backup --out plant.kksbackup           # the plant log and photos, encrypted (decision 0051)
+    ks export-root-key --out root.kksroot --passphrase-out root.passphrase   # the passphrase is generated
+    kks-server open-backup --in plant.kksbackup --out plant.kksbundle --passphrase-file root.passphrase
 
 `publish-data` and `set-plant-name` change the plant: while the server runs they go through its control socket
 (`~/kks-server/state/kks-server.sock`, only your user can open it) and run inside it. Before 2026-10-04 they wrote to
@@ -72,8 +73,12 @@ Rollback: `ln -sfn $(readlink ~/kks-server/app/previous) ~/kks-server/app/curren
 ## Backups
 
 - **The plant log** lives on every device too, so a lost server loses no plant data. Still, make
-  `ks backup --out …` now and then, and copy it offline.
-- **The root key:** `walkdown-root.kksroot` + its passphrase in the signing folder ([[Releasing]]).
+  `ks backup --out …` now and then, and copy it offline. Backups are encrypted with a key derived from the passphrase
+  of the last `export-root-key` (decision 0051): `backup` refuses to run before the first export, and a backup opens
+  only with the passphrase that was current when it was made (`kks-server open-backup`, on any machine), so keep each
+  passphrase as long as its backups.
+- **The root key:** `walkdown-root.kksroot` + its passphrase in the signing folder ([[Releasing]]); since 2026-10-09
+  also `walkdown-root-20261009.*`, the export the current backups open with.
 - **Accounts** (server passwords) exist only on the server. After a lost server, people get new password links.
 
 **If the machine dies:** the old server's sealed database can't be opened elsewhere, by design (decision 0020). The plant
