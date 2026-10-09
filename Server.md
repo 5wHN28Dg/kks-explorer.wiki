@@ -21,6 +21,11 @@ development checkout.
 
 Web pages: `http://<this machine>:8420`. Devices sync on port 8421.
 
+Memory: the unit caps the service at `MemoryMax=3G`. Drawing imports run under their own limit, `import_memory_mb` in
+config.json (2560 MB by default, below the cap), so a drawing too large stops with a message in the import log saying
+so. To import it anyway, raise `import_memory_mb` and restart the server, keeping it below `MemoryMax` (or raise both:
+deploy/install-server-user.sh writes the unit). The largest drawing so far needs about 2 GB.
+
 ## Commands
 
 The storage key is only available to systemd, so run commands through it:
