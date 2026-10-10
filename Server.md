@@ -2,7 +2,9 @@
 
 The server is Walkdown's always-on device. It serves the web pages for browsers and keeps the plant log for everyone.
 Since the cutover (2026-10-03) it is the v2 server, installed per user under `~/kks-server`, separate from the
-development checkout.
+development checkout. Since 2026-10-10 the plant's server runs on a rented virtual server as a system service
+([below](#on-a-rented-server)); the commands on this page are written for the per-user service and say where the
+other differs.
 
     ~/kks-server/
       app/<version>-<commit>/   kks-server, kks-import, glyph library, web pages (read-only)
@@ -70,6 +72,44 @@ From a checkout of the new version:
 
 Rollback: `ln -sfn $(readlink ~/kks-server/app/previous) ~/kks-server/app/current`, then restart.
 
+## On a rented server
+
+A virtual server usually has no TPM, and there a *user* service can't load the sealed storage key (the service fails
+with `status=243/CREDENTIALS`). So the same per-user install runs as a system service under an unprivileged user:
+
+    # as that user, in a checkout (build tools as in platform/linux/README and importer/README):
+    KKS_SERVER_UNIT=system deploy/install-server-user.sh    # builds and installs; no user unit, no key
+    # as root:
+    deploy/install-server-system.sh USER                    # the unit, and a storage key if there is none
+    # in ~USER/kks-server/config.json: "public_url": "https://NAME", "secure_cookies": true, "trusted_proxy": true
+    # HTTPS in front: Caddy with deploy/Caddyfile.example (it gets and renews the certificate itself)
+    systemctl enable --now kks-server
+
+- **Build it on the server.** A binary built on a newer distribution needs a newer glibc than the server has.
+- **Firewall:** 80 and 443 for the web pages, the sync port (8421) for devices, SSH. The web port (8420) stays on
+  127.0.0.1.
+- **The storage key** is `/etc/credstore.encrypted/kks-storage-key`, sealed to that machine (without a TPM: to
+  `/var/lib/systemd/credential.secret`, which root can read; so the key is as safe as root on that machine).
+- **Running:** `systemctl status|restart kks-server`, `journalctl -u kks-server -f`.
+- **Commands** that need the key, as root:
+
+      ks() { systemd-run --pipe --wait -q -p User=USER -E KKS_CONFIG=/home/USER/kks-server/config.json \
+               -p LoadCredentialEncrypted=kks-storage-key:/etc/credstore.encrypted/kks-storage-key \
+               -p WorkingDirectory=/home/USER/kks-server/state /home/USER/kks-server/app/current/kks-server "$@"; }
+
+- **Updating:** pull, the first command again, `systemctl restart kks-server`.
+
+**Moving a server to another machine** (done 2026-10-10, laptop to rented server): stop the old service and disable
+it, copy `state/` and `config.json` across, and move the storage key by decrypting it on the old machine straight
+into `systemd-creds encrypt` on the new one over SSH, so it is never on disk in the clear. Check the database's hash
+on both sides before starting the new one. **Never run both:** they are the same device identity. Devices that joined
+on the old machine's network address reach the server through the relay afterwards; new devices join with the new
+name.
+
+**A cold spare:** the old machine can keep its sealed key and pull a consistent copy of the database (SQLite's online
+backup, not a file copy of a live database) and the plant data once a day. If the rented server is lost, put the copy
+in place and start the old service; stop the rented one first if it can still run.
+
 ## Backups
 
 - **The plant log** lives on every device too, so a lost server loses no plant data. Still, make
@@ -81,6 +121,7 @@ Rollback: `ln -sfn $(readlink ~/kks-server/app/previous) ~/kks-server/app/curren
   also `walkdown-root-20261009.*`, the export the current backups open with.
 - **Accounts** (server passwords) exist only on the server. After a lost server, people get new password links.
 
-**If the machine dies:** the old server's sealed database can't be opened elsewhere, by design (decision 0020). The plant
+**If the machine dies** and there is no spare holding the storage key: the old server's sealed database can't be
+opened elsewhere, by design (decision 0020). The plant
 log is safe on the devices, and the root key in its backup. But a server that joins an existing plant (instead of
 starting one) is **not built yet**: on that day the steps need work, not just a command.
