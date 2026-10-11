@@ -63,6 +63,17 @@ The procedure shows its source instead of a manual page; its steps link to the t
 drawing, the document's photos go to those tags, and a custom field carries each step's condition. Running it again
 adds nothing. The spec format is in the tool's help.
 
+## People who joined with the app and the web
+
+Someone who joined with the app (a QR invite, or asking an admin on the network) has no web account. To let them use
+the web app as the same person, open Manage → Users, press "Web sign-in" on their row and send them the one-time link
+(valid 3 days); or let them ask for an account under their own username and choose "Approve as the same person" after
+checking with them that the request is theirs. From the shell: `kks-server web-sign-in --user NAME`. Without this, a
+sign-up under another username makes a second, separate person.
+
+Their devices list then shows an extra device called "server". "Deactivate" and "Remove devices" both end the web
+sign-in and remove their phones; "Activate" brings back only the web sign-in (a phone joins again).
+
 ## Updating
 
 From a checkout of the new version:
