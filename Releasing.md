@@ -64,6 +64,10 @@ The old v1 key `release-ed25519.key` is no longer used (v1 retired 2026-10-05).
 
 ## Releases so far
 
+- **0.10.1** (2026-10-11): Photo for all asks for the floor up front instead of refusing (a member's floor waits for
+  approval), and tags from any drawing can be selected by search or by typing codes, on every app. On the server and
+  the web the same days: the server moved to a rented machine, sign-up with the plant's code, the web app fully
+  offline, sign-ins that renew while used, a web sign-in for people who joined with the app.
 - **0.10.0** (2026-10-10): valve types from the drawings' symbols, links between drawings, a coverage dashboard, dark
   drawings, several tags at once, photos compressed in the background and kept on the device until the server has
   them, draft descriptions, who did what, grouped approvals, a leaderboard; the Windows app on par with the others. The
