@@ -74,6 +74,15 @@ sign-up under another username makes a second, separate person.
 Their devices list then shows an extra device called "server". "Deactivate" and "Remove devices" both end the web
 sign-in and remove their phones; "Activate" brings back only the web sign-in (a phone joins again).
 
+## Ending web sign-ins
+
+A web sign-in renews while it is used, so one in use has no maximum age. To end every web sign-in of an account at
+once (a lost phone, a shared computer): Manage → Users → "Sign out everywhere" on the account's row, or
+`kks-server sign-out --user NAME` as the service's user (through the control socket; any account, the manager's too).
+It does not change the password or remove the person's devices with the app: they sign in again, and an offline
+browser is signed out when it next reaches the server. Each person can also end their own other sign-ins under
+Manage → Account → "Sign out my other sessions".
+
 ## Updating
 
 From a checkout of the new version:
