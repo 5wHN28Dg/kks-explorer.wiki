@@ -46,7 +46,9 @@ The old v1 key `release-ed25519.key` is no longer used (v1 retired 2026-10-05).
    `ARM64` workflow on GitHub (an ARM64 runner) for the release's commit:
    `gh run download RUN_ID -n walkdown-aarch64-aarch64.flatpak` (the builder action adds the architecture to the
    artifact's name; the file inside is `walkdown-aarch64.flatpak`).
-6. **Sign and publish:** put everything in one folder with notes and run
+6. **Sign and publish:** if main has moved past the release commit, tag it first (`git tag vVERSION COMMIT && git push
+   origin vVERSION`: the release is then made on that tag, not on main's head). Put everything in one folder with notes
+   and run
 
        python3 tools/release.py VERSION DIR --notes notes.md --publish --yes
 
@@ -64,6 +66,10 @@ The old v1 key `release-ed25519.key` is no longer used (v1 retired 2026-10-05).
 
 ## Releases so far
 
+- **0.10.2** (2026-10-13): a fourth course, Instrumentation and control; an open edit form keeps what was typed when
+  a sync arrives or a queued photo is sent (Windows, Linux); Windows buttons no longer stop working after long use or
+  act on a replaced panel; course rendering fixes on all three apps. The tag was pushed at the release commit before
+  `release.py` ran, because main had moved on (gh otherwise tags main's head).
 - **0.10.1** (2026-10-11): Photo for all asks for the floor up front instead of refusing (a member's floor waits for
   approval), and tags from any drawing can be selected by search or by typing codes, on every app. On the server and
   the web the same days: the server moved to a rented machine, sign-up with the plant's code, the web app fully
