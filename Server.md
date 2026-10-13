@@ -83,6 +83,10 @@ It does not change the password or remove the person's devices with the app: the
 browser is signed out when it next reaches the server. Each person can also end their own other sign-ins under
 Manage → Account → "Sign out my other sessions".
 
+On the web, "Sign out my other sessions" (Account) and "Remove" on a device of your own (Devices) ask for your
+password, so that someone holding a stolen sign-in cannot end your sessions or cut your phone off; an admin's "Sign
+out everywhere", an admin removing a member's device, and `kks-server sign-out` work as before.
+
 ## Updating
 
 From a checkout of the new version:
