@@ -66,6 +66,10 @@ The old v1 key `release-ed25519.key` is no longer used (v1 retired 2026-10-05).
 
 ## Releases so far
 
+- **0.10.3** (2026-10-15): the Linux app's drawings sharp on high-resolution screens and smooth to pan; Android course
+  figures can be zoomed and enlarged; "Discard your edits?" before leaving a typed form (Linux); typed text kept through
+  syncs (Windows); course headings as written and numbers kept with their units; floor fixes for photos; Escape ends
+  modes (Linux).
 - **0.10.2** (2026-10-13): a fourth course, Instrumentation and control; an open edit form keeps what was typed when
   a sync arrives or a queued photo is sent (Windows, Linux); Windows buttons no longer stop working after long use or
   act on a replaced panel; course rendering fixes on all three apps. The tag was pushed at the release commit before
