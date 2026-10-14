@@ -86,6 +86,9 @@ Manage → Account → "Sign out my other sessions".
 On the web, "Sign out my other sessions" (Account) and "Remove" on a device of your own (Devices) ask for your
 password, so that someone holding a stolen sign-in cannot end your sessions or cut your phone off; an admin's "Sign
 out everywhere", an admin removing a member's device, and `kks-server sign-out` work as before.
+Adding a device for your own person from the web (a join-request file, a QR invite, a device waiting on the Wi-Fi)
+asks for your password too; adding someone else's is unchanged. Account → Your devices shows the key your web
+sign-in uses as "(your web sign-in)", without a Remove button.
 
 ## Updating
 
