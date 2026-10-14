@@ -90,6 +90,15 @@ Adding a device for your own person from the web (a join-request file, a QR invi
 asks for your password too; adding someone else's is unchanged. Account → Your devices shows the key your web
 sign-in uses as "(your web sign-in)", without a Remove button.
 
+## About and version
+
+Every Walkdown program has an About page with its version, the commit it was built from and a link to that exact
+source; on the web it is under About on the main page, on the sign-in screen and in Manage → About, and
+`kks-server --version` prints the same for the server (`/api/about` serves it to anyone, as the AGPL asks of a network
+server). The About content (licences, third-party parts, course photo credits) lives in `data/about.json`, made by
+`python3 tools/about.py` from `tools/about/`; run it after changing a dependency, the metainfo or a course credit
+(`tests/test_about.py` checks it is current).
+
 ## Updating
 
 From a checkout of the new version:
