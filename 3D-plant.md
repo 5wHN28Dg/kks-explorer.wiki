@@ -1,4 +1,4 @@
-> Moved from `docs/plant3d/` in the repository (2026-10-03). On hold since 2026-10-03; decision record 0041 in the repository holds the engine investigation and its measurements.
+> Moved from `docs/plant3d/` in the repository (2026-10-03). Work resumed 2026-10-15; decision record 0041 in the repository holds the engine investigation and its measurements.
 
 # The walkable 3D combined-cycle plant: requirements
 
@@ -48,6 +48,19 @@ beats the real thing for learning".
   for the top tier.
 - **R10 Connected to the rest of KKS Explorer:** equipment carries KKS codes; the courses link into the 3D plant (as
   they link to the drawings, `/?kks=`); procedures and guided tours share one format.
+
+## Decided 2026-10-15 (the user)
+
+- **Engine: Godot 4**, provided the Note 9 meets the frame rule (≥ 30 fps for 95 % of frames over 10 minutes); if it
+  cannot, the question goes back to the user before anything is built on it.
+- **Its own app, "Walkdown Plant"** (IDs `io.github.walkdown.plant` and the like), in the same repository. It shares
+  the KKS codes and the courses link into it by code; Walkdown itself stays small.
+- **First goal: one train**, finished: one gas turbine, its HRSG, the steam turbine hall and the **wet cooling tower
+  with a water-cooled condenser**, walkable and operable (a cold start with faked behaviour, alarms and sounds),
+  meeting the frame rules on the Note 9 and the laptop. The rest of the plant (the second train, the other two
+  cooling ends, the balance of plant) follows from the same kit of parts.
+- **Measured on** the Note 9 (minimum), this laptop, and the Honor 600 (a current phone; only the 3D test app is
+  installed there, never anything touching Walkdown).
 
 ## Open (to settle after the investigation)
 
