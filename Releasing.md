@@ -54,6 +54,13 @@ The old v1 key `release-ed25519.key` is no longer used (v1 retired 2026-10-05).
 
    It writes `release.json`, signs it with both keys, checks both signatures, and creates the GitHub release. The
    first lines of the notes are what phones show under Updates: say there what to tap.
+
+   Run it from a checkout of the release commit (`git checkout COMMIT`). Since 2026-10-15 it signs nothing unless
+   that checkout is clean (no changed or new files; ignored ones such as `.idea/` don't count), origin holds the
+   commit, a tag `vVERSION` on origin (if there is one) names it, and `walkdown.apk` and the MSIX packages carry it
+   (each build compiles in the commit it was built from). The GitHub release is created on that commit (`--target`),
+   so the tag is right even when main has moved on. Not checked from the files: the Flatpak bundles (compressed) and
+   whether a build had local changes, so build every package from a clean checkout of the release commit.
 7. **Check it as the devices will:** `releases/latest` is the new tag, both signatures verify, every file matches its
    hash.
 
