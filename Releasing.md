@@ -73,6 +73,10 @@ The old v1 key `release-ed25519.key` is no longer used (v1 retired 2026-10-05).
 
 ## Releases so far
 
+- **0.10.4** (2026-10-15): About Walkdown on every app and on the server (version, build commit and a link to that
+  source, the licence, every third-party part with its licence and NOTICE, course photo credits); Copy details /
+  Troubleshooting for support; Windows: Esc in a multi-line box no longer empties the window. The first release made
+  through `release.py`'s new checks (clean checkout, pushed and tagged commit, commit inside the APK and the exe).
 - **0.10.3** (2026-10-15): the Linux app's drawings sharp on high-resolution screens and smooth to pan; Android course
   figures can be zoomed and enlarged; "Discard your edits?" before leaving a typed form (Linux); typed text kept through
   syncs (Windows); course headings as written and numbers kept with their units; floor fixes for photos; Escape ends
