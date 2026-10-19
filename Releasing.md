@@ -14,6 +14,7 @@ The old v1 key `release-ed25519.key` is no longer used (v1 retired 2026-10-05).
 | `kks-release.jks` + `keystore.properties` | Android APKs: the old app and Walkdown (RSA 4096, certificate SHA-256 `1A:3A:2B:53:…:DE:B0`) | Android refuses updates: every phone reinstalls by hand |
 | `release-p256.pem` | `release.json.p256`: Walkdown checks it (decision 0044) | Walkdown can't update itself; one manual install of a version pinning a new key |
 | `windows-msix.pfx` + `windows-msix.password` (`.cer`/`.crt` public) | Walkdown's MSIX (`CN=Walkdown`, to 2056, decision 0043) | Windows won't take updates as the same app |
+| `walkdown-plant.jks` + `walkdown-plant.properties` | Walkdown Plant's APK (its own key, decision 0054; never Walkdown's) | Android refuses plant updates: reinstall by hand |
 | `walkdown-root.kksroot` + `walkdown-root.passphrase` | — the plant's root key backup ([[Server]]) | the root key exists only on the server |
 
 `KKS_SIGNING=/path/to/keystore.properties` points the Android build at another folder (e.g. the USB stick).
@@ -61,8 +62,58 @@ The old v1 key `release-ed25519.key` is no longer used (v1 retired 2026-10-05).
    (each build compiles in the commit it was built from). The GitHub release is created on that commit (`--target`),
    so the tag is right even when main has moved on. Not checked from the files: the Flatpak bundles (compressed) and
    whether a build had local changes, so build every package from a clean checkout of the release commit.
+   Since 2026-10-19 `--publish` also refuses unless every CI run on the release commit has finished and passed, and
+   GitHub's latest release is a Walkdown `vX.Y.Z`; the new release is made latest explicitly (`--latest`).
 7. **Check it as the devices will:** `releases/latest` is the new tag, both signatures verify, every file matches its
    hash.
+
+## Walkdown Plant releases
+
+Walkdown Plant (the 3D plant, `apps/plant3d`) is released from this repository too, as **`plant-vX.Y.Z`, never as
+latest**: GitHub's latest release is what Walkdown's updater reads, so a plant release made latest would stop every
+phone's Walkdown updates (decision 0054 §8). The tools enforce it: `tools/plant_release.py` creates the release with
+`--latest=false` and refuses unless the latest release is a Walkdown `vX.Y.Z` (and checks afterwards that it still
+is, making it latest again if not); `tools/release.py` passes `--latest` for Walkdown. Both refuse unless every CI
+run on the release commit has finished and passed (Walkdown Plant app among them, so a commit pushed only as a tag is refused; the plant also needs the commit on main). Policy checks run on `plant-v*` tags as on `v*`.
+
+1. **Version:** `python3 tools/plant_release.py bump X.Y.Z` (project.godot's `application/config/version`, the
+   Android version name and code a·10000 + b·100 + c), commit, push, merge; wait for CI.
+2. **Build** from a clean checkout of the release commit (each build records its commit and whether the checkout
+   had changes; About shows it, and the release tool refuses packages with changes or of another commit):
+
+       tools/plant3d/bench/offscreen.sh apps/plant3d/build.sh release
+
+   It bakes the lightmap and the shaders and makes `export/walkdown-plant.apk` (signed with `walkdown-plant.jks`),
+   the Linux `.pck` and `export/windows*/WalkdownPlant.exe` (x86_64 and ARM64).
+3. **Windows:** with a Windows VM for MakeAppx (apps/windows/README; hold `~/kks-work/build/vm.lock`):
+
+       KKS_MSIX_PASS=$(cat ~/.config/kks-explorer/signing/windows-msix.password) \
+         apps/plant3d/msix/make-msix.sh VM_IP ~/.config/kks-explorer/signing/windows-msix.pfx WalkdownPlant.msix
+       KKS_MSIX_PASS=… KKS_WIN_ARCH=aarch64 apps/plant3d/msix/make-msix.sh VM_IP …/windows-msix.pfx WalkdownPlant-arm64.msix
+
+   Copy `windows-msix.cer` next to them (the same `CN=Walkdown` certificate IT already trusts). Check the package in
+   the VM with `apps/plant3d/msix/test_msix_vm.py VM_IP WalkdownPlant.msix windows-msix.cer` (installs, walks on
+   both drivers, opens `walkdown-plant://` links, removes everything again). Tests sign only with
+   `make-msix.sh --test-cert DIR`.
+4. **Linux:** `apps/plant3d/flatpak/build.sh --bundle walkdown-plant.flatpak BUILD_DIR --disable-rofiles-fuse` (the option where FUSE is not available to flatpak-builder, as for Walkdown) (its AppStream release
+   entry is made from the version; nothing is installed).
+5. **Publish:** put `walkdown-plant.apk`, `WalkdownPlant.msix`, `WalkdownPlant-arm64.msix`, `windows-msix.cer` and
+   `walkdown-plant.flatpak` in one folder, then
+
+       python3 tools/plant_release.py X.Y.Z DIR --notes notes.md            # a dry run: checks everything
+       python3 tools/plant_release.py X.Y.Z DIR --notes notes.md --publish  # asks, then publishes
+
+   If main has moved past the release commit, tag it first (`git tag plant-vX.Y.Z COMMIT && git push origin
+   plant-vX.Y.Z`).
+   The release commit must have had the Walkdown Plant app workflow run on it (it runs only when plant files change):
+   release the merge that bumped the version, or start the workflow on a branch whose head is that commit
+   (`gh workflow run plant3d-app.yml --ref BRANCH`). The tools also check the APK's signer (`CN=Walkdown Plant`,
+   with the Android SDK's apksigner), the MSIX packages' publisher, architecture, version and signature, and
+   `windows-msix.cer`; the bundle refuses a `.pck` not built from the checkout's commit without changes.
+6. **Check:** `releases/latest` is still Walkdown's newest `vX.Y.Z`; the plant release shows "plant-vX.Y.Z".
+
+Updates are by hand for now (the plant app has no network permission): install the new APK, MSIX or bundle over
+the old one.
 
 ## What devices do
 
