@@ -115,6 +115,10 @@ run on the release commit has finished and passed (Walkdown Plant app among them
 Updates are by hand for now (the plant app has no network permission): install the new APK, MSIX or bundle over
 the old one.
 
+### Walkdown Plant releases so far
+
+- **plant-v0.1.0** (2026-10-21): the first release: one train of an invented combined-cycle plant to walk through, with its behaviour model, procedures and tours, alarms and control room screens. Android (arm64), Windows (x64 and ARM64 MSIX) and Linux (Flatpak). Made with `tools/plant_release.py` (not latest; `releases/latest` stayed Walkdown's). The release commit was the 0.10.5 bump's merge, which changed no plant file, so the Walkdown Plant app workflow was started on it by hand (`gh workflow run plant3d-app.yml --ref` a branch at that commit). Checked: the x64 MSIX in the Windows 11 VM (`test_msix_vm.py`: installs, opens `walkdown-plant://` links, removes), the APK on the Note 9 (installs over the earlier test build, walks, continues a saved run, opens a `walkdown-plant://kks/` link). The ARM64 MSIX, the Flatpak bundle and the Walkdown-to-plant round trip on a phone were not run.
+
 ## What devices do
 
 - **Walkdown on Android:** a banner, then Install. The APK is checked against the signed manifest, and Android asks to
@@ -124,6 +128,7 @@ the old one.
 
 ## Releases so far
 
+- **0.10.5** (2026-10-21): `walkdown://` links into Walkdown from other apps (Walkdown Plant among them) on Android, Linux and Windows: a tag on its drawing or a course page; anything else, and any link on a device that has not joined, is ignored. Released from the same commit as Walkdown Plant 0.1.0. The Android e2e was not re-run: nothing under `android/`, `core/` or the JNI had changed since #211, which ran it; the release APK was checked on the Note 9 (the links reach its LinkActivity after R8, nothing crashes). The same day Pillow went to 13.0.0 (#228) for the policy's dependency check.
 - **0.10.4** (2026-10-15): About Walkdown on every app and on the server (version, build commit and a link to that
   source, the licence, every third-party part with its licence and NOTICE, course photo credits); Copy details /
   Troubleshooting for support; Windows: Esc in a multi-line box no longer empties the window. The first release made
