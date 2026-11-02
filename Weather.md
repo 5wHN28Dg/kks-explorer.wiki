@@ -24,10 +24,10 @@ The frames walk among the crews at work (`crews=1`), 600 s, each a first start a
 | Run (battery at start) | Mean frame | At 60 fps | GPU median | Frames over 100 ms |
 |---|---|---|---|---|
 | Clear (28.3 °C) | 25.70 ms | 49.25 % | 19.7 ms | 0 |
-| Clear, second run | (queued) | | | |
+| Clear (29.3 °C) | 26.63 ms | 44.60 % | 20.9 ms | 0 |
 | Sandstorm (25.1 °C) | 25.94 ms | 48.10 % | 20.0 ms | 0 |
 | Sandstorm (29.6 °C) | 28.45 ms | 37.20 % | 22.6 ms | 0 |
 
 - The weather adds one draw pipeline for the particles, compiled at the start's hidden frame.
-- A sandstorm costs the GPU +0.3 ms in one run and +2.9 ms in the warmer one. The budget is +2 ms, so it is about at the limit, and the phone's own variation is as large as the effect.
+- A sandstorm costs the GPU about +1.0 ms: the clear runs average 20.3 ms and the sandstorm runs 21.3 ms. The budget is +2 ms. Between two runs of the same weather, the phone itself varies by as much.
 - The package grew by 0.3 MB, to 121.0 MB of 250 MB.
