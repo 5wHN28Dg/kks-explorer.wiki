@@ -68,3 +68,34 @@ The Workshop walk with K3's views and the bench running all the while at 2× (a 
 | Bench step, mean (rule ≤ 0.3 ms) | 0.123 ms | 0.105 ms |
 
 The first entry compiles 14 surface and 10 specialization pipelines in the machine's first frame (the Workshop's shaders with the machine's own). The pile assembly of K2 draws up to about 510 draw calls (the same in K2's build), over the 300 that the Workshop's rules allow.
+
+## The HP steam turbine (milestone K4a)
+
+The steam turbine, built for the plant's first instance (the HP turbine): lagging, outer casing halves split at the horizontal joint with its 44 studs, inner casing halves with hidden studs, blade carrier halves, the rotor with its blade rows, balance piston, thrust collar and coupling flange (12 coupling bolts), the journal bearings' halves, the thrust bearing, glands, the combined stop and control valves and the pedestal covers. The guided order is the reverse of a published overhaul procedure's take-apart; the kit README lists what is simplified. It has no bench model yet (K4b runs it).
+
+| Assembled | Half taken apart | Fully taken apart |
+|---|---|---|
+| ![assembled](images/workshop/steam_turbine_assembled.png) | ![half](images/workshop/steam_turbine_half.png) | ![exploded](images/workshop/steam_turbine_exploded.png) |
+
+| X-ray | Cutaway (cut faces capped) | Section plane |
+|---|---|---|
+| ![x-ray](images/workshop/steam_turbine_xray.png) | ![cutaway](images/workshop/steam_turbine_cutaway.png) | ![section](images/workshop/steam_turbine_section.png) |
+
+## Measured on the Note 9 (K4a, 2026-11-03)
+
+The Workshop walk with the steam turbine (a test-signed release build, `lean+vis`, cool starts, installed fresh so the pipeline cache was empty). "With the warm-up" enters after the plant's warm-up has held every kind's machine; "at once" enters straight away.
+
+| | With the warm-up | At once |
+|---|---|---|
+| First entry, empty pipeline cache (rule ≤ 5.0 s) | 163 ms | 4.02 s |
+| Entry again (rule ≤ 2.0 s) | 67 ms | 81 ms |
+| Back to the plant (rule ≤ 1.0 s) | 17–19 ms | 18–62 ms |
+| Pipelines compiled after the machine's first frame | 0 | 0 |
+| Frames over 100 ms caused by the app | 0 | 0 |
+| Frames at ≥ 30 fps | 99.79 % | 99.89 % |
+| Frames at 60 fps (one refresh each) | 88.5 % | 89.5 % |
+| Mean frame | 19.64 ms | 19.68 ms |
+| Peak PSS (rule ≤ 1.5 GB) | 868 MB | 886 MB |
+| Most draw calls in any view (rule ≤ 300) | 95 | 95 |
+
+The scene is 15,296 triangles (rule ≤ 120,000). The first runs found that the plant's warm-up, when it came due while the Workshop was open, made a pipeline and a 167 ms frame inside the Workshop; it now waits until the Workshop closes. The walk's guided phases leave 14 of the turbine's parts loose when their 30 seconds are up.
