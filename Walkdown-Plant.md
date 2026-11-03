@@ -31,6 +31,10 @@ and no real plant's data, drawings or procedures go into it.
 - **The Workshop:** one piece of equipment by itself, taken apart and put back step by step, run on its bench and seen
   inside (X-ray, cutaway, section), with faults to find. The pressure transmitter is done; the turbines come next. See
   [[Workshop]].
+- **Hands-on work in the field:** at the condenser pressure transmitters the trainee takes tools from the I&C toolbox,
+  works under the permit in a close-up work view (the cover, the terminals, the multimeter, the mA clamp and the HART
+  communicator, each with its own screen), finds a hidden cause and puts it right. See
+  [Hands-on work](#hands-on-work-the-transmitter-in-the-field) below.
 - **Generated P&IDs** of the invented plant, with hot spots to the equipment.
 - **Multiplayer on a LAN:** players join a session with a code or a QR code and see each other in the plant. Online
   sessions through the plant's own relay, and voice, are being built.
@@ -39,6 +43,25 @@ and no real plant's data, drawings or procedures go into it.
   equipment manuals and more of the crafts.
 
 The newest release can be behind this list: features merged after it are in the next one.
+
+## Hands-on work: the transmitter in the field
+
+Transmitter 2 of the condenser pressure reads low against its two partners. The cause is hidden: a drifted sensor
+or a loose signal terminal. The technician takes the tools from the I&C toolbox in the maintenance workshop, has the
+permit accepted at the transmitter, and opens the **work view**: the Workshop's model of the transmitter stands in
+place of the plant's, and the trainee picks a tool and a part and acts on it. The wrong order or the wrong tool is
+refused with the reason. The meters read what the model says: the multimeter at the test terminals, the clamp round
+one wire (round the whole cable it reads 0), and the HART communicator's PV and loop current. Closing the job clears
+the fault only when the fix matched the cause: a sensor trim for the drift, re-tightened terminals for the loose
+terminal. An NPC technician given the job does the same steps and chooses its fix from what it read.
+
+| The transmitter in the plant | The work view, cover on | Cover off, meters connected |
+|---|---|---|
+| ![plant](images/plant/hw2_plant.png) | ![cover on](images/plant/hw2_cover_on.png) | ![meters](images/plant/hw2_cover_off_meters.png) |
+
+| A wrong tool refused | Closed up |
+|---|---|
+| ![refused](images/plant/hw2_refused.png) | ![closed](images/plant/hw2_closed.png) |
 
 ## How it is built
 
