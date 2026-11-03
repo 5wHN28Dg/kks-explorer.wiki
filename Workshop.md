@@ -99,3 +99,34 @@ The Workshop walk with the steam turbine (a test-signed release build, `lean+vis
 | Most draw calls in any view (rule ≤ 300) | 95 | 95 |
 
 The scene is 15,296 triangles (rule ≤ 120,000). The first runs found that the plant's warm-up, when it came due while the Workshop was open, made a pipeline and a 167 ms frame inside the Workshop; it now waits until the Workshop closes. The walk's guided phases leave 14 of the turbine's parts loose when their 30 seconds are up.
+
+## The HP steam turbine running (milestone K4b)
+
+The turbine runs on its bench. Its start-up sequence is the plant's own, made from the plant's model by a tool, never copied:
+
+- It rolls to 800 rpm and soaks there for 5 minutes.
+- It runs up through the critical speeds to 3,000 rpm.
+- The excitation goes on at 95 % speed. The speed bias slips the phase into the synchronising window, and the breaker closes.
+- It takes load.
+
+Its trips are the plant's too: lube oil pressure (two out of three), overspeed, axial displacement, vibration and wet steam. A trip on load opens the breaker.
+
+The steam path is the bench's own:
+
+- The steam comes in through the stop and control valves and passes eight stages.
+- Every stage's pressure follows the flow: 90 bar after the control valves and 25 bar at the exhaust at full flow.
+- The temperature falls with the pressure.
+
+**Heat** and **Pressure** colour the blade rows, the carriers, the inner casing and the valve chests; the legend shows in the Run panel. The flow's particles follow the steam's paths, and their speed and number follow the flow: at the roll's 2 % of full flow there are hardly any. The blade-pass tone (34 blades at 50 revolutions a second, 1,700 Hz) rises with the speed.
+
+Pictures, drawn by the app's own code on this laptop's GPU, with the upper halves lifted off. The turbine is soaking at 800 rpm:
+
+| Heat (red at the inlet, cooling stage by stage) | Pressure (the chests at 100 bar, the rolling stages at a few bar) | Neither |
+|---|---|---|
+| ![heat](images/workshop/steam_turbine_k4b_running_heat.png) | ![pressure](images/workshop/steam_turbine_k4b_running_pressure.png) | ![flow](images/workshop/steam_turbine_k4b_running_flow.png) |
+
+| Running, cut away | Tripped by a rub (vibration) | Wet steam (the steam 200 K colder) |
+|---|---|---|
+| ![running](images/workshop/steam_turbine_k4b_running.png) | ![rub](images/workshop/steam_turbine_k4b_fault_rub.png) | ![wet steam](images/workshop/steam_turbine_k4b_fault_wet_steam.png) |
+
+The Note 9's figures follow once its walk has run.
