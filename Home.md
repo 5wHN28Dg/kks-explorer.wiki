@@ -9,6 +9,10 @@ about it:
 It reads the tags straight off the vector PDFs. It works offline, and every device syncs with the plant's server and
 with each other: on the same Wi-Fi, or across the internet through a relay.
 
+Alongside it is **[[Walkdown Plant]]**: a walkable 3D combined-cycle plant for training (Android, Windows, Linux), with
+staff working the full day, permits and isolations, the water treatment plant and the camp, LAN multiplayer, lifts and
+hoists, weather, the Workshop for taking equipment apart and generated P&IDs. The plant is generic and invented.
+
 ## For everyone
 
 - [[Moving from KKS Explorer]]: how teammates moved in October 2026 (retired 2026-10-05)
@@ -19,13 +23,20 @@ with each other: on the same Wi-Fi, or across the internet through a relay.
 
 - [[Manager guide]]: people, devices, approvals, drawings, internet sync, diagnostics
 - [[Server]]: running, backing up and updating the plant's server
-- [[Remote access]]: reaching the server from outside the plant (prepared, not live)
+- [[Remote access]]: the Cloudflare Tunnel plan for a server inside the plant (not used: the plant's server has run on
+  a rented server since 2026-10-10, see [[Server]])
+
+## Walkdown Plant
+
+- [[Walkdown Plant]]: what it is, what it has, where to get it
+- [[Workshop]]: taking equipment apart, running it and seeing inside
+- [[Weather]]: the weather, seen and heard
 
 ## For the maintainer
 
 - [[Releasing]]: keys, building, signing, publishing
 - [[Development]]: building and testing each part, where the specifications live
-- History: [[Cutover 2026-10-03]] · [[KKS Explorer v1 notes]] · [[Architecture v1]] · [[Plan B P2P]] · [[iOS research]] · [[3D plant]]
+- History: [[Cutover 2026-10-03]] · [[KKS Explorer v1 notes]] · [[Architecture v1]] · [[Plan B P2P]] · [[iOS research]] · [[3D plant]] (Walkdown Plant's first requirements)
 
 No plant data is in the repository or this wiki. A plant's drawings, tags, procedures and photos belong to that plant;
 its manager publishes them to the plant's own devices.

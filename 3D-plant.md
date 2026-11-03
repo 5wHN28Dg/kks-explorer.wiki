@@ -1,8 +1,10 @@
 > Moved from `docs/plant3d/` in the repository (2026-10-03). Work resumed 2026-10-15; decision record 0041 in the repository holds the engine investigation and its measurements.
 
+> **These are the original requirements (2026-10-03).** The app they led to is built and released: see [[Walkdown Plant]] for what it has today.
+
 # The walkable 3D combined-cycle plant: requirements
 
-Settled with the user 2026-10-03. Status: **requirements only**. Next come the engine and platform investigation
+Settled with the user 2026-10-03. Status at the time: **requirements only**. Next came the engine and platform investigation
 (capability matrix, decision records) and the measurement rules, before any architecture or code (evidence-first
 policy).
 

@@ -11,6 +11,12 @@
 - [[Server]]
 - [[Remote access]]
 
+**Walkdown Plant**
+
+- [[Walkdown Plant]]
+- [[Workshop]]
+- [[Weather]]
+
 **Maintainer**
 
 - [[Releasing]]

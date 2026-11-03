@@ -12,8 +12,10 @@ The repository holds the code and the specifications the code is checked against
 | `importer/` | `kks-import`: the drawing reader in Nim |
 | `index.html`, `admin.html`, `course*.js`… | the web pages for browsers (served by the server) |
 | `relay/` | the internet relay (Cloudflare Worker) |
+| `apps/plant3d/` | [[Walkdown Plant]], the Godot project (its README: build, run, test); `data/plant3d/` its content, `ref/plant3d*.py` the engine's reference |
+| `relay-plant/` | Walkdown Plant's multiplayer relay (Cloudflare Worker, built, not deployed) |
 | `ref/` | the Python reference of protocol v2 and its vectors |
-| `docs/` | specifications (PROTOCOL-v2, PATHSTORE, COURSES, GLYPHLIB), decision records, the development policy, M6's requirements, capabilities and measurements |
+| `docs/` | specifications (PROTOCOL-v2, PATHSTORE, COURSES, GLYPHLIB, PLANT3D and `plant3d/`), decision records, M6's requirements, capabilities and measurements |
 | `relay/twin.py` | the relay's Python twin, for the tests (`python3 relay/twin.py PORT`) |
 | `importer/fontlib.kgl` | the reader's glyph library |
 
@@ -31,9 +33,11 @@ The old KKS Explorer code (Python server, WebView Android app, desktop package, 
   - `apps/gnome/e2e/test_gnome.py` (also against the Flatpak: `e2e/flatpak-app.sh`)
   - `apps/windows/e2e/test_windows.py VM_IP` (also against the MSIX: `KKS_WIN_MSIX`)
   - `android/app2/e2e/test_app2.py`, `test_direct.py`, `test_update.py` (emulator)
+- **Walkdown Plant:** `apps/plant3d/build.sh` (the content check, the content build and the app's tests)
 
 ## How decisions are made
 
-`docs/evidence-first-*.md` is the policy: investigate the platform first, then write a decision record
-(`docs/decisions/NNNN-*.md`), then the code; measure on the target. Every claim names its source, or says it is
+The evidence-first policy (the repository's CLAUDE.md, "Engineering decisions in this project"): investigate the
+platform first, then write a decision record (`docs/decisions/NNNN-*.md`), then the code; measure on the target. The
+capability matrix is `docs/m6/CAPABILITIES.md`. Every claim names its source, or says it is
 unverified.
