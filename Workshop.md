@@ -150,3 +150,43 @@ The Workshop walk with the steam turbine running: a test-signed release build, `
 \* "At once" enters the Workshop 80 ms after the plant's first frame. The plant's own pipelines (one surface, seven specialization) then compile in its first frame back.
 
 The walk's guided phases now walk every one of the turbine's steps (none left loose). **Not fixed:** one plant frame of about 0.7 s, 4.8 s after the start. Eight surface pipelines finish in it: the first compilation of the Workshop's own shaders, which the warm-up starts. Spreading the warm-up over frames did not split it. The APK is 145.2 MB, of which K4b's own files are about 120 KB.
+
+## The gas turbine (milestone K5a)
+
+The gas turbine is built for the plant's first instance: a heavy-duty single-shaft machine with a cold-end drive and an axial exhaust. It has these parts:
+
+- the inlet plenum, the bellmouth, and the front bearing housing with its cover, its journal bearing halves and its thrust bearing;
+- the compressor casing halves, split at the horizontal joint, with the plant's 40 studs; the variable inlet guide vanes; 8 compressor stages, each a moving row on the rotor and a stator row in the casing halves;
+- the compressor discharge casing halves;
+- 12 combustion cans, each with its end cover and six fuel nozzles, its liner and its transition piece;
+- the fuel gas manifold;
+- the turbine shell halves, with 3 stages of nozzles and buckets;
+- the rear bearing;
+- the exhaust frame and diffuser;
+- the rotor, with its 12 coupling bolts to the generator.
+
+That makes 82 components and 2 fastener groups, 27,674 triangles in all.
+
+The guided order is the reverse of a major inspection's take-apart, after GE's GER-3620P and GE's patents:
+
+1. The combustion parts, without lifting a casing: each end cover with its fuel nozzles, then its liner, its casing and its transition piece.
+2. The upper casings, one at a time, with their stator rows and nozzles.
+3. The bearings and the coupling.
+4. The rotor, lifted out.
+5. The lower halves.
+
+The data file cites a public source for each subassembly. The kit README lists what is simplified, including:
+
+- 8 compressor stages where a real F class has 18;
+- 12 cans, as the plant draws them, where a 9E has 14 and a 9F 18;
+- the rear bearing drawn inside the turbine shell, because the plant draws the shell's rear end closed.
+
+It has no bench model yet: K5b will run it.
+
+| Assembled | Half taken apart | Taken apart |
+|---|---|---|
+| ![assembled](images/workshop/gas_turbine_assembled.png) | ![half](images/workshop/gas_turbine_half.png) | ![exploded](images/workshop/gas_turbine_exploded.png) |
+
+| X-ray | Cutaway | Section |
+|---|---|---|
+| ![x-ray](images/workshop/gas_turbine_xray.png) | ![cutaway](images/workshop/gas_turbine_cutaway.png) | ![section](images/workshop/gas_turbine_section.png) |
