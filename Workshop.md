@@ -155,7 +155,7 @@ The walk's guided phases now walk every one of the turbine's steps (none left lo
 
 The gas turbine is built for the plant's first instance: a heavy-duty single-shaft machine with a cold-end drive and an axial exhaust. It has these parts:
 
-- the inlet plenum, the bellmouth, and the front bearing housing with its cover, its journal bearing halves and its thrust bearing;
+- the inlet plenum, the bellmouth in halves, and the front bearing housing with its cover, its journal bearing halves and its thrust bearing's halves;
 - the compressor casing halves, split at the horizontal joint, with the plant's 40 studs; the variable inlet guide vanes; 8 compressor stages, each a moving row on the rotor and a stator row in the casing halves;
 - the compressor discharge casing halves;
 - 12 combustion cans, each with its end cover and six fuel nozzles, its liner and its transition piece;
@@ -165,7 +165,7 @@ The gas turbine is built for the plant's first instance: a heavy-duty single-sha
 - the exhaust frame and diffuser;
 - the rotor, with its 12 coupling bolts to the generator.
 
-That makes 82 components and 2 fastener groups, 27,674 triangles in all.
+That makes 84 components and 2 fastener groups, 27,868 triangles in all.
 
 The guided order is the reverse of a major inspection's take-apart, after GE's GER-3620P and GE's patents:
 
@@ -179,7 +179,10 @@ The data file cites a public source for each subassembly. The kit README lists w
 
 - 8 compressor stages where a real F class has 18;
 - 12 cans, as the plant draws them, where a 9E has 14 and a 9F 18;
-- the rear bearing drawn inside the turbine shell, because the plant draws the shell's rear end closed.
+- the rear bearing drawn inside the turbine shell, because the plant draws the shell's rear end closed;
+- the upper guide vanes and stator rows as parts of their own, and the exhaust frame staying while the rotor is lifted.
+
+In the "taken apart" view each part leaves along a path that stays above the floor and passes through no other part (a test checks this, triangle by triangle). A can above the joint rides up with the discharge casing's upper half, then comes out along its own axis. A can below the joint comes out only as far as the foundation allows, so the bottom cans stay in place: the pit a real unit's lower cans come out into is not drawn. The liners stay in their cans and the fuel gas ring stays where it is: the plant draws the cans closed and the ring threaded among the end covers.
 
 It has no bench model yet: K5b will run it.
 
