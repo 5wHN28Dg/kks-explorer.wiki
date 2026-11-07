@@ -129,4 +129,24 @@ Pictures, drawn by the app's own code on this laptop's GPU, with the upper halve
 |---|---|---|
 | ![running](images/workshop/steam_turbine_k4b_running.png) | ![rub](images/workshop/steam_turbine_k4b_fault_rub.png) | ![wet steam](images/workshop/steam_turbine_k4b_fault_wet_steam.png) |
 
-The Note 9's figures follow once its walk has run.
+## Measured on the Note 9 (K4b, 2026-11-07)
+
+The Workshop walk with the steam turbine running: a test-signed release build, `lean+vis`, cool starts, installed fresh. The bench ran at 6× (`bench_speed=6`, an option of the walk, so that the plant's 5-minute soak still reaches full speed within the walk's 3 minutes). The turbine was rolled, run up, synchronised and loaded before the walk's faults.
+
+| | With the warm-up | At once |
+|---|---|---|
+| First entry, empty pipeline cache (rule ≤ 5.0 s) | 406 ms | 4.17 s |
+| Entry again (rule ≤ 2.0 s) | 169 ms | 305 ms |
+| Back to the plant (rule ≤ 1.0 s) | 14–21 ms | 1.52 s the first time*, then 14 ms |
+| Pipelines compiled during the walk | 0 | 0 |
+| Frames over 100 ms in the walk | 0 (longest 40 ms) | 0 (longest 41 ms) |
+| Frames at ≥ 30 fps | 99.88 % | 99.90 % |
+| Frames at 60 fps (one refresh each) | 88.5 % | 89.1 % |
+| Mean frame | 19.85 ms | 19.94 ms |
+| Peak PSS (rule ≤ 1.5 GB) | 1,116 MB | 1,123 MB |
+| Most draw calls in any view (rule ≤ 300) | 103 | |
+| Bench step, mean (rule ≤ 0.3 ms) | 0.171 ms | 0.175 ms |
+
+\* "At once" enters the Workshop 80 ms after the plant's first frame. The plant's own pipelines (one surface, seven specialization) then compile in its first frame back.
+
+The walk's guided phases now walk every one of the turbine's steps (none left loose). **Not fixed:** one plant frame of about 0.7 s, 4.8 s after the start. Eight surface pipelines finish in it: the first compilation of the Workshop's own shaders, which the warm-up starts. Spreading the warm-up over frames did not split it. The APK is 145.2 MB, of which K4b's own files are about 120 KB.
