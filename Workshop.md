@@ -193,3 +193,62 @@ It has no bench model yet: K5b will run it.
 | X-ray | Cutaway | Section |
 |---|---|---|
 | ![x-ray](images/workshop/gas_turbine_xray.png) | ![cutaway](images/workshop/gas_turbine_cutaway.png) | ![section](images/workshop/gas_turbine_section.png) |
+
+## The horizontal pump and the motor (milestone K6)
+
+K6 gives the Workshop the kinds the plant has most of. The first pull request adds the horizontal pump and the motor. It adds no bench model yet: these kinds can be taken apart and looked inside, not run.
+
+**The motor** is a totally enclosed, fan-cooled induction motor on feet. It has these parts:
+
+- the stator in its finned frame, with the winding's end turns;
+- the terminal box, with U1, V1 and W1 as anchors for later meter work;
+- the drive-end and non-drive-end shields, each with its bearing housing;
+- the rotor, with its two bearings;
+- the cooling fan;
+- the fan cowl, with its grille;
+- the drive-end shield bolts and the cowl screws.
+
+That makes 11 components and 2 fastener groups, 2,876 triangles.
+
+No public manual gives a numbered dismantling order for a motor (ABB's, WEG's and Siemens' were read). So **the order is derived from how the motor is built, not from a manual**, and every step says so:
+
+1. The fan cowl comes off.
+2. The fan comes off.
+3. The end shields come off.
+4. The rotor is drawn out of the stator towards the drive end.
+5. The bearings come off the shaft.
+
+Each part cites what those manuals do say about it.
+
+**The horizontal pump** is a back pull-out end-suction pump on a baseplate, taken apart as the Goulds 3196 and Flowserve Mark 3 manuals describe:
+
+1. The coupling guard comes off.
+2. The spacer coupling comes out.
+3. The back pull-out unit is drawn out of the casing. This is the bearing frame, with the casing cover, the seal, the shaft, its two bearings and the end cover. The casing stays on its pipes and the motor stays standing.
+4. On the bench, the impeller and the casing cover come off forwards.
+5. The shaft leaves the frame at the coupling end, with its bearings.
+6. The seal and the bearings come off the shaft.
+
+The impeller is closed, with six vanes curved back against the way the shaft turns; a test checks that from the vanes' faces. The pump carries the motor's full tree, from the same code and the same words. That makes 22 components and 3 fastener groups, 6,444 triangles.
+
+In the "taken apart" view the motor is lifted off first, so that its parts come apart above the pump. The plant's pumps and motors look exactly as before. The kit README lists what is simplified, including:
+
+- the coupling as one piece;
+- the volute as a plain chamber round the impeller;
+- the bearing caps as part of the end shields.
+
+| Pump assembled | Half taken apart | Taken apart |
+|---|---|---|
+| ![assembled](images/workshop/pump_horizontal_assembled.png) | ![half](images/workshop/pump_horizontal_half.png) | ![exploded](images/workshop/pump_horizontal_exploded.png) |
+
+| X-ray | Cutaway | Section |
+|---|---|---|
+| ![x-ray](images/workshop/pump_horizontal_xray.png) | ![cutaway](images/workshop/pump_horizontal_cutaway.png) | ![section](images/workshop/pump_horizontal_section.png) |
+
+| Motor assembled | Half taken apart | Taken apart |
+|---|---|---|
+| ![assembled](images/workshop/motor_assembled.png) | ![half](images/workshop/motor_half.png) | ![exploded](images/workshop/motor_exploded.png) |
+
+| X-ray | Cutaway | Section |
+|---|---|---|
+| ![x-ray](images/workshop/motor_xray.png) | ![cutaway](images/workshop/motor_cutaway.png) | ![section](images/workshop/motor_section.png) |
