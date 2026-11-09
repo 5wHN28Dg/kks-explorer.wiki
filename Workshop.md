@@ -252,3 +252,15 @@ In the "taken apart" view the motor is lifted off first, so that its parts come 
 | X-ray | Cutaway | Section |
 |---|---|---|
 | ![x-ray](images/workshop/motor_xray.png) | ![cutaway](images/workshop/motor_cutaway.png) | ![section](images/workshop/motor_section.png) |
+
+### Measured on the Note 9 (K6, 2026-11-09)
+
+The pump, with the motor's full tree inside it, was measured on the Note 9:
+
+- **Entering the Workshop:** 123 ms the first time, 38 ms the second time.
+- **Back to the plant:** 15–28 ms.
+- **Frame rate:** 99.83 % of frames at 30 fps or more, and no frame over 100 ms.
+- **Memory:** peak PSS 1,168 MB.
+- **App size:** 148.1 MB.
+
+The motor's own walk was not run.
