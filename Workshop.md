@@ -341,3 +341,61 @@ Each kind was walked on the Note 9: a test-signed release build, a fresh install
 | Peak PSS | 1,144 MB | 1,162 MB | 1,159 MB |
 
 The app is now 148.3 MB.
+
+## The gate, globe and butterfly valves (milestone K6, third pull request)
+
+The third pull request adds the gate, globe and butterfly valves, each with the actuator the plant gives it. Like the others, they can be taken apart and looked inside, not run.
+
+**The gate valve** is a manual bolted-bonnet valve with an outside screw and yoke, DN 300; the plant has several. The order follows Crane's cast steel valves manual:
+
+1. The gland's nuts are loosened and the bonnet's nuts come off.
+2. The bonnet, with its yoke, is lifted off with the stem and the wedge.
+3. The wedge comes off the stem, and the stem is drawn out of the stem nut.
+4. The packing comes out.
+5. Last, and only if needed, the handwheel and the stem nut come off.
+
+The seat rings never come out. That makes 8 components, 1 fastener group (the bonnet's 12 studs), 9 guided steps and 2,740 triangles. A test checks that the wedge lies on both seat rings, covers their bore, and clears the bore at full travel.
+
+**The globe valve** is DN 50, PN 160, under a multi-turn electric actuator; the plant has four. Crane's order applies: the actuator comes off first, unscrewed off the stem with its handwheel. Then the gland, the bonnet, the disc freed from the stem, and the packing; the seat ring stays. AUMA's SA instructions cover the actuator: its output drive with the stem nut, and its handwheel. The actuator is one sealed part (its maker's service opens it): it comes off whole with its stem nut, display and handwheel. That makes 10 components, 2 fastener groups and 12 guided steps.
+
+**The butterfly valve** is DN 250 under a part-turn electric actuator; the plant has six. The order is Bray's for a valve whose disc is held by taper pins:
+
+1. The actuator comes off.
+2. The gland comes off.
+3. The pins come out.
+4. The shaft is driven out through the top with its bushing and packing.
+5. The disc comes out.
+6. Last, the seat is squeezed out.
+
+AUMA's SQ instructions cover the actuator and its coupling. That makes 9 components, 1 fastener group and 10 guided steps. A test checks that the disc's edge lies on the seat's bore and turns edge-on when opened.
+
+Simplified, among other things (the kit README lists them all):
+
+- the bodies' flow passages are not drawn;
+- the gate's seat bore is a little under half the pipe's, because the plant draws the bonnet flange narrower than the bore;
+- the actuators are single parts;
+- the butterfly's taper pins and bottom plate are not drawn.
+
+| Gate valve assembled | Half taken apart | Taken apart |
+|---|---|---|
+| ![assembled](images/workshop/valve_gate_assembled.png) | ![half](images/workshop/valve_gate_half.png) | ![exploded](images/workshop/valve_gate_exploded.png) |
+
+| X-ray | Cutaway | Section |
+|---|---|---|
+| ![x-ray](images/workshop/valve_gate_xray.png) | ![cutaway](images/workshop/valve_gate_cutaway.png) | ![section](images/workshop/valve_gate_section.png) |
+
+| Globe valve assembled | Half taken apart | Taken apart |
+|---|---|---|
+| ![assembled](images/workshop/valve_globe_assembled.png) | ![half](images/workshop/valve_globe_half.png) | ![exploded](images/workshop/valve_globe_exploded.png) |
+
+| X-ray | Cutaway | Section |
+|---|---|---|
+| ![x-ray](images/workshop/valve_globe_xray.png) | ![cutaway](images/workshop/valve_globe_cutaway.png) | ![section](images/workshop/valve_globe_section.png) |
+
+| Butterfly valve assembled | Half taken apart | Taken apart |
+|---|---|---|
+| ![assembled](images/workshop/valve_butterfly_assembled.png) | ![half](images/workshop/valve_butterfly_half.png) | ![exploded](images/workshop/valve_butterfly_exploded.png) |
+
+| X-ray | Cutaway | Section |
+|---|---|---|
+| ![x-ray](images/workshop/valve_butterfly_xray.png) | ![cutaway](images/workshop/valve_butterfly_cutaway.png) | ![section](images/workshop/valve_butterfly_section.png) |
