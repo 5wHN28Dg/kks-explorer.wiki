@@ -376,6 +376,8 @@ Simplified, among other things (the kit README lists them all):
 - the actuators are single parts;
 - the butterfly's taper pins and bottom plate are not drawn.
 
+**Measured on the Note 9** (lean+vis, a fresh install for each kind): the first entry took 128, 122 and 113 ms (gate, globe, butterfly); 99.94, 99.91 and 99.94 % of frames were at 30 fps or better, with no frame over 100 ms; peak memory was 1,158, 1,159 and 1,166 MB. The APK is 148.5 MB.
+
 | Gate valve assembled | Half taken apart | Taken apart |
 |---|---|---|
 | ![assembled](images/workshop/valve_gate_assembled.png) | ![half](images/workshop/valve_gate_half.png) | ![exploded](images/workshop/valve_gate_exploded.png) |
