@@ -264,3 +264,80 @@ The pump, with the motor's full tree inside it, was measured on the Note 9:
 - **App size:** 148.1 MB.
 
 The motor's own walk was not run.
+
+## The vertical pump and the control valve (milestone K6, second pull request)
+
+The second pull request adds the vertical pump and the control valve with its actuator. Like the first, they can be taken apart and looked inside, not run.
+
+**The vertical pump** is a wet-pit vertical turbine pump of two stages. The plant has three like it: 550 m³/h at 30 m, with a 75 kW motor and a 6.5 m pit. The order follows the Goulds VIT manual, with Flowserve's VTP instructions as a second source:
+
+1. The coupling comes out.
+2. The motor is lifted off its stand.
+3. The packing box comes off.
+4. The discharge head comes off.
+5. The column comes apart section by section, with the lineshaft's bearings in their retainers.
+6. The bowl assembly comes apart from the top: each bowl is lifted off its impeller, and each impeller is driven off its taperlock.
+
+Putting it back is the reverse, from the suction bell up.
+
+The vertical motor has its own tree: the stator in its frame, the drive-end bracket (its mounting flange) with the lower guide bearing, the top bracket with the thrust bearing, the fan, the drip cover, the rotor and the terminal box. The thrust bearing carries the pump's thrust. As with the motor kind, **its order is derived from how it is built, not from a manual**.
+
+That makes 23 components and 3 fastener groups (the head's hold-down bolts and the column joints' bolts), 26 guided steps and 6,182 triangles.
+
+In the "taken apart" view, the motor is lifted off and comes apart above. The string in the pit is drawn apart downwards. A real pump is lifted out of the pit whole and laid down to be taken apart; the steps say so.
+
+**The control valve** is a cage-guided globe valve with a spring-and-diaphragm actuator and a positioner. The valve body and its trim follow Fisher's easy-e manual; the actuator follows Fisher's 667 manual. SAMSON's 3241 and 3271 manuals are second sources.
+
+1. The spring is relieved.
+2. The stem connector is separated.
+3. The actuator comes off the valve.
+4. In the actuator, the casing screws come out criss-cross, then the upper casing, the diaphragm and its stem, and the spring.
+5. In the valve, the bonnet nuts come off, then the bonnet with its packing.
+6. The plug and stem are lifted out, then the cage and the seat ring.
+
+That makes 15 components and 2 fastener groups, 17 guided steps and 4,236 triangles.
+
+A test checks that the plug sits on its seat, covers the seat's bore, lies on the stem's axis, and lifts clear as it opens.
+
+Simplified, among other things (the kit README lists them all):
+
+- the 667's spring is drawn inside the lower casing, where a real one sits in the yoke;
+- the positioner's magnet feedback is named but not drawn.
+
+**New checks that cover every kind:**
+
+- **No part passes through another in the explode.** This test had only ever looked at one triangle per cell; it now looks at all of them. With all of them it catches the first pull request's coupling, which first rested in the bearing frame's path.
+- **What turns turns on the shaft's line and rubs nothing that stands.** This check also found three faults in the horizontal pump and the motor, now fixed:
+  - the casing's foot reached into the impeller's chamber;
+  - the frame's foot crossed the shaft under its bore;
+  - the shafts' ends ran through closed faces.
+
+| Vertical pump assembled | Half taken apart | Taken apart |
+|---|---|---|
+| ![assembled](images/workshop/pump_vertical_assembled.png) | ![half](images/workshop/pump_vertical_half.png) | ![exploded](images/workshop/pump_vertical_exploded.png) |
+
+| X-ray | Cutaway | Section |
+|---|---|---|
+| ![x-ray](images/workshop/pump_vertical_xray.png) | ![cutaway](images/workshop/pump_vertical_cutaway.png) | ![section](images/workshop/pump_vertical_section.png) |
+
+| Control valve assembled | Half taken apart | Taken apart |
+|---|---|---|
+| ![assembled](images/workshop/valve_control_assembled.png) | ![half](images/workshop/valve_control_half.png) | ![exploded](images/workshop/valve_control_exploded.png) |
+
+| X-ray | Cutaway | Section |
+|---|---|---|
+| ![x-ray](images/workshop/valve_control_xray.png) | ![cutaway](images/workshop/valve_control_cutaway.png) | ![section](images/workshop/valve_control_section.png) |
+
+### Measured on the Note 9 (K6, 2026-11-10)
+
+Each kind was walked on the Note 9: a test-signed release build, a fresh install each time.
+
+| | Vertical pump | Control valve | Motor (its own walk) |
+|---|---|---|---|
+| Entering the Workshop, first / second time | 131 / 27 ms | 208 / 26 ms | 116 / 24 ms |
+| Back to the plant | 11–15 ms | 13–15 ms | 16–18 ms |
+| Frames at 30 fps or more | 99.93 % | 99.92 % | 99.78 % |
+| Frames over 100 ms | 0 | 0 | 0 |
+| Peak PSS | 1,144 MB | 1,162 MB | 1,159 MB |
+
+The app is now 148.3 MB.
