@@ -401,3 +401,22 @@ Simplified, among other things (the kit README lists them all):
 | X-ray | Cutaway | Section |
 |---|---|---|
 | ![x-ray](images/workshop/valve_butterfly_xray.png) | ![cutaway](images/workshop/valve_butterfly_cutaway.png) | ![section](images/workshop/valve_butterfly_section.png) |
+
+## The live mirror (milestone K6, 2026-11-14)
+
+The card's **Workshop** button now opens the equipment as it stands in the plant: its kind on the bench with the plant's
+values written over the bench's (the transmitter's pressure, a turbine's sequence state, speed and steam flow), read
+only. The Run panel says "Mirror of `<code>`, read only", what comes from the plant and what does not (with why), and
+offers no slider, command, fault or restart; **Leave the mirror** gives the trainee the free bench. In single play the
+plant is paused, so the mirror stands as the trainee left it; in a session it follows the plant step by step.
+Pressure units are made the bench's (kPa(a) as gauge bar, metres of water). What the equipment's bindings don't carry
+stays the bench's own: the gas turbine's flame is the open question (WORKSHOP.md §6.5, "Left open").
+
+## The thermal camera's picture (AG3, with K6's pumps, 2026-11-14)
+
+With the thermal camera carried at a pump motor, condition monitoring's camera screen shows a false-colour picture
+of the pump set: its Workshop tree (the motor's inside it) with every component at a model value's temperature on an
+iron palette, the monitored bearing's housing as the hot spot when it wears, the frame and sound bearings warm when
+running, the wetted parts at the water's temperature, the rest at the air's; the spot's cross, the hottest component
+named, the scale. Nothing below the floor is drawn (a vertical pump's string in its pit). REALISM.md §2.19 has the
+details. Note 9 measurements and pictures follow.
