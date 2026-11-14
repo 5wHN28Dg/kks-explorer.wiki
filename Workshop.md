@@ -402,6 +402,54 @@ Simplified, among other things (the kit README lists them all):
 |---|---|---|
 | ![x-ray](images/workshop/valve_butterfly_xray.png) | ![cutaway](images/workshop/valve_butterfly_cutaway.png) | ![section](images/workshop/valve_butterfly_section.png) |
 
+## The plate and shell-and-tube heat exchangers (milestone K6, fourth pull request)
+
+The fourth pull request adds two heat exchangers. Like the valves, they can be taken apart and looked inside, not run.
+
+**The plate heat exchanger** is the plant's (300 plates, 2.5 m high). Its parts carry the names in the Grundfos by Alfa Laval maintenance manual, and it opens the way that manual says:
+
+1. The exchanger is cooled to about 40 °C and drained. The protection sheets come off, a diagonal line is drawn across the plate package, the A-measurement (the package's length) is noted, and the feet at the pressure plate come off.
+2. The two locking bolts come out.
+3. The four tightening bolts are loosened evenly, keeping the frame plate and the pressure plate parallel, then taken out.
+4. The pressure plate is pushed back along the carrying bar.
+5. The plates come off one by one, End plate I first.
+
+Closing is the reverse. The tightening bolts are tightened crosswise to 1.2 times the A-measurement and the package rests for an hour. Then the locking bolts go in and every bolt is tightened to the A-measurement. That makes 8 components, 2 fastener groups and 10 guided steps. The package is drawn as 46 plates, each standing for several real ones. A test checks that the plates lie square and gap-free between the two plates, and that every bolt spans them beside the package.
+
+**The shell-and-tube heat exchanger** has no counterpart in the plant, so it is the kit's default (1.2 m across, 5 m long). It is the type the generator draws: a removable bundle, a bonnet at each end, and a floating tubesheet at the rear sealed by packing rings with a lantern ring between them (TEMA BEW). The order follows Xylem's Standard Xchange CPK manual, with API Heat Transfer's Basco guide as a second source:
+
+1. The exchanger is shut down, depressurised and drained on both sides.
+2. The front bonnet's studs come out, then the front bonnet.
+3. The rear bonnet comes off.
+4. The outer packing rings, the lantern ring and the inner packing rings come out.
+5. The bundle is drawn out of the stationary end. It is pulled with rods through its tubes and carried by its tubesheets and baffles, never by the tubes.
+
+Reassembly uses new gaskets and new packing. The bonnet studs are tightened in a crisscross order. The bundle is one sealed part: its tubesheets, its 117 tubes (standing for about 1,500), five baffles and the tie rods. That makes 12 components, 1 fastener group and 13 guided steps. A test checks that every tube runs straight from one tubesheet's outer face to the other's, inside the shell.
+
+Simplified, among other things (the kit README lists them all):
+
+- the plates have no portholes, gaskets or corrugation;
+- the plant draws the shell-and-tube's joint flanges as one disc and its rear bonnet without a flange, so the rear studs are not drawn;
+- the plant's saddles reach up into the shell.
+
+**Measured on the Note 9** (lean+vis, a fresh install for each kind): the shell-and-tube's first entry took 123 ms; 99.84 % of frames were at 30 fps or better, with no frame over 100 ms; peak memory was 1,152 MB. The plate heat exchanger's walk ran while the phone was short of memory, so it will be walked again. The APK is 148.7 MB.
+
+| Plate heat exchanger assembled | Half taken apart | Taken apart |
+|---|---|---|
+| ![assembled](images/workshop/plate_hx_assembled.png) | ![half](images/workshop/plate_hx_half.png) | ![exploded](images/workshop/plate_hx_exploded.png) |
+
+| X-ray | Cutaway | Section |
+|---|---|---|
+| ![x-ray](images/workshop/plate_hx_xray.png) | ![cutaway](images/workshop/plate_hx_cutaway.png) | ![section](images/workshop/plate_hx_section.png) |
+
+| Shell-and-tube assembled | Half taken apart | Taken apart |
+|---|---|---|
+| ![assembled](images/workshop/shell_tube_hx_assembled.png) | ![half](images/workshop/shell_tube_hx_half.png) | ![exploded](images/workshop/shell_tube_hx_exploded.png) |
+
+| X-ray | Cutaway | Section |
+|---|---|---|
+| ![x-ray](images/workshop/shell_tube_hx_xray.png) | ![cutaway](images/workshop/shell_tube_hx_cutaway.png) | ![section](images/workshop/shell_tube_hx_section.png) |
+
 ## The live mirror (milestone K6, 2026-11-14)
 
 The card's **Workshop** button now opens the equipment as it stands in the plant: its kind on the bench with the plant's
