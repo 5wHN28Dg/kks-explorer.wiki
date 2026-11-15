@@ -402,9 +402,9 @@ Simplified, among other things (the kit README lists them all):
 |---|---|---|
 | ![x-ray](images/workshop/valve_butterfly_xray.png) | ![cutaway](images/workshop/valve_butterfly_cutaway.png) | ![section](images/workshop/valve_butterfly_section.png) |
 
-## The plate and shell-and-tube heat exchangers (milestone K6, fourth pull request)
+## The plate and shell-and-tube heat exchangers (milestone K6, fifth pull request)
 
-The fourth pull request adds two heat exchangers. Like the valves, they can be taken apart and looked inside, not run.
+The fifth pull request adds two heat exchangers. Like the valves, they can be taken apart and looked inside, not run.
 
 **The plate heat exchanger** is the plant's (300 plates, 2.5 m high). Its parts carry the names in the Grundfos by Alfa Laval maintenance manual, and it opens the way that manual says:
 
