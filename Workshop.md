@@ -468,3 +468,52 @@ iron palette, the monitored bearing's housing as the hot spot when it wears, the
 running, the wetted parts at the water's temperature, the rest at the air's; the spot's cross, the hottest component
 named, the scale. Nothing below the floor is drawn (a vertical pump's string in its pit). REALISM.md §2.19 has the
 details. Note 9 measurements and pictures follow.
+
+## The cooling tower fan and the generator (milestone K6, fourth pull request)
+
+The fourth pull request adds the cooling tower fan and the generator. Like the others, they can be taken apart and looked inside, not run.
+
+**The cooling tower fan** is the plant's: 9.5 m across, eight blades, a 200 kW motor, a 3 m stack. The hub and blades are a Hudson Tuf-Lite 6000 series hub; the gear drive under it is an Amarillo double reduction right-angle drive; a composite drive shaft runs through the stack's wall to the motor on the deck. Where each order comes from:
+
+- **The fan and its hub:** Hudson gives only the installation, so the fan comes apart in **the reverse of Hudson's installation**: the seal disc, the blades' clamp bolts, the blades, the hub off the gear drive's shaft.
+- **The gear drive:** Amarillo's own repair instructions. The oil seal plate, the seal carrier and the intermediate bearing cover (with their shims) come off, then the vertical cover. The output and intermediate shafts are lifted out together on a strong back, then the input shaft's carrier is pulled and the lower covers come off. Last, each shaft is pressed apart.
+- **The drive shaft:** the reverse of Amarillo's installation steps.
+- **The motor:** the order its build allows, as for the motor on its own.
+
+Every step says which of these it follows. That makes 36 components, 4 fastener groups, 40 guided steps and 7,245 triangles. A test checks that the blades push the air up as the fan turns, and that the same blades turning the other way would fail.
+
+**The generator** is the plant's first, the gas turbine's: an air-cooled machine with its coolers on top and a brushless exciter at the far end. The order is BHEL's overhaul tender for a 250 MW machine. That is **a contract scope, not a maker's manual**: it lists a contractor's jobs in the order of an overhaul. WEG's turbogenerator manual is the second source. The order:
+
+1. The terminal bushings and the bearings' upper halves come off, and the coupling is parted.
+2. The exciter's hood comes off, and the exciter is lifted off its bed.
+3. The cooling water pipes and the coolers come off.
+4. The end shields' upper halves come off, then their lower halves and the bearings are moved aside.
+5. The fan shields slide out.
+6. Last, the rotor is threaded out of the stator.
+
+BHEL's hydrogen seals have nothing to match in this air-cooled machine. That makes 20 components, 1 fastener group (the coupling's 12 bolts), 21 guided steps and 4,832 triangles.
+
+Simplified, among other things (the kit README lists them all):
+
+- the gear drive is inside the plant's closed gear case, so its parts come out through the case's faces in the exploded view;
+- gears are plain discs, with no teeth;
+- the plant's fan turns anticlockwise seen from above, the mirror image of Hudson's clockwise fan; its blades are pitched for that turn;
+- the generator's rotor shaft stops at the end shields, which the plant draws closed.
+
+**Measured on the Note 9** (lean+vis, a fresh install for each kind): the first entry took 187 and 128 ms (fan, generator); 99.89 and 99.81 % of frames were at 30 fps or better, with no frame over 100 ms; peak memory was 1,156 and 1,162 MB. The APK is 148.7 MB.
+
+| Cooling tower fan assembled | Half taken apart | Taken apart |
+|---|---|---|
+| ![assembled](images/workshop/fan_axial_assembled.png) | ![half](images/workshop/fan_axial_half.png) | ![exploded](images/workshop/fan_axial_exploded.png) |
+
+| X-ray | Cutaway | Section |
+|---|---|---|
+| ![x-ray](images/workshop/fan_axial_xray.png) | ![cutaway](images/workshop/fan_axial_cutaway.png) | ![section](images/workshop/fan_axial_section.png) |
+
+| Generator assembled | Half taken apart | Taken apart |
+|---|---|---|
+| ![assembled](images/workshop/generator_assembled.png) | ![half](images/workshop/generator_half.png) | ![exploded](images/workshop/generator_exploded.png) |
+
+| X-ray | Cutaway | Section |
+|---|---|---|
+| ![x-ray](images/workshop/generator_xray.png) | ![cutaway](images/workshop/generator_cutaway.png) | ![section](images/workshop/generator_section.png) |
