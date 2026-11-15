@@ -432,7 +432,7 @@ Simplified, among other things (the kit README lists them all):
 - the plant draws the shell-and-tube's joint flanges as one disc and its rear bonnet without a flange, so the rear studs are not drawn;
 - the plant's saddles reach up into the shell.
 
-**Measured on the Note 9** (lean+vis, a fresh install for each kind): the shell-and-tube's first entry took 123 ms; 99.84 % of frames were at 30 fps or better, with no frame over 100 ms; peak memory was 1,152 MB. The plate heat exchanger's walk ran while the phone was short of memory, so it will be walked again. The APK is 148.7 MB.
+**Measured on the Note 9** (lean+vis, a fresh install for each kind): the first entry took 172 and 123 ms (plate, shell-and-tube); 99.75 and 99.84 % of frames were at 30 fps or better, with no frame over 100 ms; peak memory was 1,179 and 1,152 MB. The APK is 148.7 MB.
 
 | Plate heat exchanger assembled | Half taken apart | Taken apart |
 |---|---|---|
