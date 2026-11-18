@@ -9,9 +9,25 @@ about it:
 It reads the tags straight off the vector PDFs. It works offline, and every device syncs with the plant's server and
 with each other: on the same Wi-Fi, or across the internet through a relay.
 
+| | |
+|---|---|
+| ![A drawing with a tag and its panel](images/screenshots/walkdown-drawing-and-tag.webp) | ![Search with the photo marks](images/screenshots/walkdown-search-photo-marks.webp) |
+| A tag on the drawing and everything known about it | Search; the marks show which tags still need photos |
+| ![Dark drawings](images/screenshots/walkdown-dark-drawings.webp) | <img src="images/screenshots/walkdown-phone.webp" alt="Walkdown on a phone" width="300"> |
+| Dark drawings | On a phone |
+
+(Made-up data: the drawings are Walkdown Plant's generated P&IDs of an invented plant.)
+
 Alongside it is **[[Walkdown Plant]]**: a walkable 3D combined-cycle plant for training (Android, Windows, Linux), with
 staff working the full day, permits and isolations, the water treatment plant and the camp, LAN multiplayer, lifts and
 hoists, weather, the Workshop for taking equipment apart and generated P&IDs. The plant is generic and invented.
+
+| | |
+|---|---|
+| ![The plant from outside](images/screenshots/plant-outside.webp) | ![The control room's screens](images/screenshots/plant-control-room-screens.webp) |
+| The power block from outside | The control room's screens at base load |
+| ![The Workshop, the gas turbine taken apart](images/screenshots/plant-workshop-taken-apart.webp) | ![Walkdown Plant on a phone](images/screenshots/plant-phone.webp) |
+| The Workshop: the gas turbine taken apart | On a phone: the gas turbine hall and its card |
 
 ## For everyone
 
